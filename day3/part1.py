@@ -1,5 +1,7 @@
 # count the number of trees arranged in a square
 
+# solution:
+
 # 1: choose starting tree (t1)
 # 2: search for a tree to the right of t1 (t2)
 # 3: find the distance between the trees (d)
