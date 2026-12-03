@@ -21,17 +21,21 @@ class Point:
 def find_squares(t1: Point) -> int:
     num_squares = 0
     for x in range(t1.x + 1, len(forest[0])):
-        try:
             for y in range(t1.y, len(forest)):
-                if forest[y][x] == '#':
-                    print(f"found another tree at {x}, {y}")
-                    dx = x - t1.x
-                    dy = y - t1.y
-                    if forest[t1.y + dx][t1.x - dy] == '#' and forest[y + dx][x - dy] == '#':
-                        print("square found")
-                        num_squares += 1
-        except IndexError:
-            break
+                try:
+                    if forest[y][x] == '#':
+                        print(f"found another tree at {x}, {y}")
+                        dx = x - t1.x
+                        dy = y - t1.y
+                        if t1.x - dy < 0:
+                            raise IndexError
+
+                        if forest[t1.y + dx][t1.x - dy] == '#' and forest[y + dx][x - dy] == '#':
+                            print("square found")
+                            num_squares += 1
+                except IndexError:
+                    print("searching out of bounds")
+                    break
 
     print(f"found {num_squares} trees; looking for new trees")
     return num_squares
